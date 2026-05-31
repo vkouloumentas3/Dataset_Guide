@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearo — Eardrum Image Labeling Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Sometype+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2EA;
+    --paper-2:#EFEADF;
+    --card:#FFFFFF;
+    --ink:#191712;
+    --muted:#6E665A;
+    --line:#E1D9C9;
+    --brand:#0E6E63;
+    --brand-deep:#0A5147;
+
+    --c0:#5B6573;  --c0-bg:#EDF0F3;  --c0-line:#CBD2DA;
+    --c1:#C04338;  --c1-bg:#FAEDEB;  --c1-line:#E8C7C1;
+    --c2:#BB8412;  --c2-bg:#FAF1DC;  --c2-line:#EAD6A2;
+    --c3:#1B8A72;  --c3-bg:#E5F3EE;  --c3-line:#BCE0D4;
+
+    --r:14px;
+    --shadow:0 1px 2px rgba(25,23,18,.05), 0 12px 28px -16px rgba(25,23,18,.22);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -5%, rgba(14,110,99,.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(187,132,18,.05), transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Hanken Grotesk",sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- header ---------- */
+  header.hero{padding:74px 0 38px;position:relative;}
+  .eyebrow{
+    font-family:"Sometype Mono",monospace;
+    font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--brand-deep);
+    display:flex;align-items:center;gap:12px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--brand);display:inline-block;}
+  .tag{
+    margin-left:auto;background:var(--brand);color:#fff;
+    padding:3px 10px;border-radius:100px;letter-spacing:.08em;
+    font-size:11px;
+  }
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:500;
+    font-size:clamp(38px,6vw,68px);
+    line-height:1.02;
+    letter-spacing:-.015em;
+    margin:0 0 18px;
+    max-width:14ch;
+  }
+  h1 em{font-style:italic;color:var(--brand-deep);}
+  .lede{font-size:19px;color:var(--muted);max-width:54ch;margin:0;}
+
+  /* ---------- two questions ---------- */
+  .questions{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:44px 0 10px;
+  }
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .q .num{
+    font-family:"Sometype Mono",monospace;font-size:12px;color:var(--brand);
+    letter-spacing:.1em;
+  }
+  .q h3{font-family:"Fraunces",serif;font-weight:500;font-size:21px;margin:6px 0 4px;}
+  .q p{margin:0;color:var(--muted);font-size:15px;}
+
+  /* ---------- section ---------- */
+  section{padding:46px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+  .sec-head .k{
+    font-family:"Sometype Mono",monospace;font-size:12.5px;color:var(--brand);
+    letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  }
+  .sec-head .k::after{content:"";display:block;}
+  h2{
+    font-family:"Fraunces",serif;font-weight:500;font-size:clamp(26px,3.4vw,34px);
+    letter-spacing:-.01em;margin:0;
+  }
+  .sec-sub{color:var(--muted);margin:6px 0 26px;max-width:62ch;font-size:15.5px;}
+
+  /* ---------- category cards ---------- */
+  .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .cat{
+    background:var(--card);border-radius:var(--r);overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .cat .band{height:7px;width:100%;}
+  .cat .body{padding:24px 24px 22px;flex:1;display:flex;flex-direction:column;}
+  .cat .topline{display:flex;align-items:center;gap:14px;margin-bottom:4px;}
+  .cat .code{
+    font-family:"Sometype Mono",monospace;font-weight:600;font-size:13px;
+    padding:4px 11px;border-radius:8px;letter-spacing:.04em;
+  }
+  .cat h3{font-family:"Fraunces",serif;font-weight:500;font-size:23px;margin:0;letter-spacing:-.01em;}
+  .cat .def{color:var(--muted);font-size:15px;margin:10px 0 16px;}
+  .cat ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .cat li{position:relative;padding-left:20px;font-size:14.5px;color:#2c2820;}
+  .cat li::before{
+    content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;
+  }
+  .drop{
+    margin-top:18px;border:1.5px dashed var(--line);border-radius:10px;
+    padding:14px;text-align:center;color:var(--muted);
+    font-family:"Sometype Mono",monospace;font-size:11.5px;letter-spacing:.06em;
+    text-transform:uppercase;background:rgba(0,0,0,.012);
+  }
+
+  .cat.c0 .band{background:var(--c0);} .cat.c0 .code{background:var(--c0-bg);color:var(--c0);}
+  .cat.c0 li::before{background:var(--c0);} .cat.c0 .drop{border-color:var(--c0-line);}
+  .cat.c1 .band{background:var(--c1);} .cat.c1 .code{background:var(--c1-bg);color:var(--c1);}
+  .cat.c1 li::before{background:var(--c1);} .cat.c1 .drop{border-color:var(--c1-line);}
+  .cat.c2 .band{background:var(--c2);} .cat.c2 .code{background:var(--c2-bg);color:var(--c2);}
+  .cat.c2 li::before{background:var(--c2);} .cat.c2 .drop{border-color:var(--c2-line);}
+  .cat.c3 .band{background:var(--c3);} .cat.c3 .code{background:var(--c3-bg);color:var(--c3);}
+  .cat.c3 li::before{background:var(--c3);} .cat.c3 .drop{border-color:var(--c3-line);}
+
+  /* ---------- checklist ---------- */
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:24px 26px;box-shadow:var(--shadow);
+  }
+  .panel h4{
+    font-family:"Sometype Mono",monospace;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--brand-deep);margin:0 0 16px;
+  }
+  .check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .check li{display:flex;align-items:flex-start;gap:12px;font-size:15px;}
+  .box{
+    flex:none;width:18px;height:18px;border:1.5px solid var(--brand);border-radius:5px;
+    margin-top:1px;
+  }
+  .panel .hint{margin:16px 0 0;font-size:13px;color:var(--muted);font-style:italic;}
+
+  .rule-note{
+    margin-top:22px;background:var(--brand-deep);color:#f4efe4;border-radius:var(--r);
+    padding:20px 24px;font-size:15.5px;line-height:1.5;
+  }
+  .rule-note b{color:#fff;}
+  .rule-note .arrow{font-family:"Sometype Mono",monospace;color:#8fd6c8;}
+
+  /* ---------- decision flow ---------- */
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .node{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 22px;font-weight:600;box-shadow:var(--shadow);text-align:center;
+    font-size:15.5px;max-width:520px;
+  }
+  .node.q{color:var(--ink);}
+  .connector{width:2px;height:26px;background:var(--line);}
+  .branch{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;width:100%;}
+  .leg{display:flex;flex-direction:column;align-items:center;flex:1;min-width:150px;max-width:230px;}
+  .leg .lbl{
+    font-family:"Sometype Mono",monospace;font-size:11.5px;letter-spacing:.06em;
+    color:var(--muted);margin-bottom:8px;text-transform:uppercase;
+  }
+  .pill{
+    width:100%;border-radius:12px;padding:16px 14px;text-align:center;font-weight:700;
+    box-shadow:var(--shadow);border:1px solid transparent;
+  }
+  .pill small{display:block;font-weight:500;font-size:12px;opacity:.8;margin-top:2px;}
+  .pill.p0{background:var(--c0-bg);color:var(--c0);border-color:var(--c0-line);}
+  .pill.p1{background:var(--c1-bg);color:var(--c1);border-color:var(--c1-line);}
+  .pill.p2{background:var(--c2-bg);color:var(--c2);border-color:var(--c2-line);}
+  .pill.p3{background:var(--c3-bg);color:var(--c3);border-color:var(--c3-line);}
+
+  /* ---------- pipeline ---------- */
+  .pipe{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .pipe .panel h3{font-family:"Fraunces",serif;font-weight:500;font-size:20px;margin:8px 0 6px;}
+  .pipe .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{
+    font-family:"Sometype Mono",monospace;font-size:12px;padding:6px 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--paper-2);
+  }
+  .chip.on{background:var(--c3-bg);color:var(--c3);border-color:var(--c3-line);}
+  .chip.off{background:var(--c1-bg);color:var(--c1);border-color:var(--c1-line);}
+  .chip.tune{background:var(--c2-bg);color:var(--c2);border-color:var(--c2-line);}
+
+  /* ---------- reference set ---------- */
+  .steps{display:flex;flex-direction:column;gap:14px;}
+  .step{
+    display:flex;gap:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow);
+  }
+  .step .n{
+    font-family:"Fraunces",serif;font-size:30px;color:var(--brand);line-height:1;flex:none;
+    width:40px;
+  }
+  .step p{margin:0;font-size:15.5px;}
+  .step p b{color:var(--ink);}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 60px;}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+    font-family:"Sometype Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.04em;}
+  .foot .dot{color:var(--brand);}
+
+  /* entrance */
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+
+  @media (max-width:760px){
+    .questions,.cats,.check-grid,.pipe{grid-template-columns:1fr;}
+    h1{font-size:42px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .reveal{animation:none;opacity:1;transform:none;}
+    .cat,.panel,.q,.step,.node,.pill,.rule-note{box-shadow:none;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section{padding:24px 0;page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero reveal">
+    <div class="eyebrow">Hearo · Dataset Protocol <span class="tag">v0.1</span></div>
+    <h1>Eardrum Image <em>Labeling</em> Guide</h1>
+    <p class="lede">Sort every otoscopic image into one of four categories so our models learn a clean boundary. This is the reference for building our ground-truth set and for all labeling that follows.</p>
+
+    <div class="questions">
+      <div class="q">
+        <span class="num">QUESTION 01 · CONTENT</span>
+        <h3>Is there an eardrum in the frame?</h3>
+        <p>The tympanic membrane (TM) — present at all, or not. This is the gate the classifier learns.</p>
+      </div>
+      <div class="q">
+        <span class="num">QUESTION 02 · QUALITY</span>
+        <h3>Is enough of it visible and clear?</h3>
+        <p>Given a TM is there, can pathology be diagnosed from it. This is what diagnosability measures.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORIES -->
+  <section>
+    <div class="sec-head"><span class="k">The Four Categories</span></div>
+    <h2>One label per image</h2>
+    <p class="sec-sub">Our targets span the full pathology net — OME, AOM, COM, perforations, retraction and cholesteatoma. Because pathology can hide in any quadrant, the bar for “diagnosable” is <b>most of the TM including the upper / attic region, visible and clear</b> — not just the central part.</p>
+
+    <div class="cats">
+      <article class="cat c0">
+        <div class="band"></div>
+        <div class="body">
+          <div class="topline"><span class="code">CAT 0</span><h3>No Eardrum</h3></div>
+          <p class="def">No TM in the frame. Segmentation would have nothing to find.</p>
+          <ul>
+            <li>Ear-canal wall only, no TM in view</li>
+            <li>Face, finger, hair, clothing, the room or wall</li>
+            <li>Fully black, fully blown-out, or totally blurred frame</li>
+            <li>TM completely buried under wax / debris</li>
+          </ul>
+          <div class="drop">Add reference images</div>
+        </div>
+      </article>
+
+      <article class="cat c1">
+        <div class="band"></div>
+        <div class="body">
+          <div class="topline"><span class="code">CAT 1</span><h3>Not Diagnosable</h3></div>
+          <p class="def">A TM is there, but you could not confidently call pathology from it.</p>
+          <ul>
+            <li>Heavily out of focus or strong motion blur</li>
+            <li>Too dark, or washed out by glare</li>
+            <li>Only a sliver of the TM in frame</li>
+            <li>A full quadrant hidden by wax, speculum, or debris</li>
+          </ul>
+          <div class="drop">Add reference images</div>
+        </div>
+      </article>
+
+      <article class="cat c2">
+        <div class="band"></div>
+        <div class="body">
+          <div class="topline"><span class="code">CAT 2</span><h3>Borderline</h3></div>
+          <p class="def">Usable but imperfect — a real expert might hesitate.</p>
+          <ul>
+            <li>Most of the TM visible, one area slightly obscured or off-angle</li>
+            <li>Mild blur or uneven light, landmarks still readable</li>
+            <li>Minor glare or partial wax not hiding a full quadrant</li>
+          </ul>
+          <div class="drop">Add reference images</div>
+        </div>
+      </article>
+
+      <article class="cat c3">
+        <div class="band"></div>
+        <div class="body">
+          <div class="topline"><span class="code">CAT 3</span><h3>Diagnosable</h3></div>
+          <p class="def">Clear, well-framed, ready for diagnosis.</p>
+          <ul>
+            <li>Most / all of the TM visible, including the attic region</li>
+            <li>In focus, well lit, minimal glare, no real obstruction</li>
+            <li>Key landmarks readable (see checklist)</li>
+          </ul>
+          <div class="drop">Add reference images</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section>
+    <div class="sec-head"><span class="k">Diagnosability Checklist</span></div>
+    <h2>What separates 1 → 2 → 3</h2>
+    <p class="sec-sub">Some of this we can measure automatically from the segmentation mask; the rest is a quick human check until we have a landmark model.</p>
+
+    <div class="check-grid">
+      <div class="panel">
+        <h4>Landmarks — can you see them? · human check</h4>
+        <ul class="check">
+          <li><span class="box"></span> Malleus handle + umbo</li>
+          <li><span class="box"></span> Pars tensa — all four quadrants</li>
+          <li><span class="box"></span> Pars flaccida / attic (upper region)</li>
+          <li><span class="box"></span> Annulus (the rim)</li>
+          <li><span class="box"></span> Cone of light (light reflex)</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>Image quality · some measurable from the mask</h4>
+        <ul class="check">
+          <li><span class="box"></span> In focus — no significant blur</li>
+          <li><span class="box"></span> Adequate light — not too dark or blown out</li>
+          <li><span class="box"></span> No large glare patch over the TM</li>
+          <li><span class="box"></span> No obstruction hiding a full quadrant</li>
+        </ul>
+        <p class="hint">Mask area, blur, exposure and glare can be computed now. Landmarks and obstruction location stay human-judged for v1.</p>
+      </div>
+    </div>
+
+    <div class="rule-note">
+      Most landmarks present <b>+</b> all quality checks pass <span class="arrow">→</span> <b>Cat 3</b>.&nbsp;
+      A failed quadrant or one failed quality check <span class="arrow">→</span> <b>Cat 2</b>.&nbsp;
+      Multiple failures, or the TM can’t be read at all <span class="arrow">→</span> <b>Cat 1</b>.
+    </div>
+  </section>
+
+  <!-- DECISION FLOW -->
+  <section>
+    <div class="sec-head"><span class="k">Quick Decision Flow</span></div>
+    <h2>How to label in five seconds</h2>
+    <div class="flow" style="margin-top:22px">
+      <div class="node q">Is there a TM in the frame?</div>
+      <div class="connector"></div>
+      <div class="branch">
+        <div class="leg">
+          <span class="lbl">No</span>
+          <div class="pill p0">Category 0<small>No eardrum</small></div>
+        </div>
+        <div class="leg" style="max-width:560px;flex:2">
+          <span class="lbl">Yes → most of it visible, in focus, well lit, unobstructed?</span>
+          <div class="branch" style="width:100%">
+            <div class="leg"><span class="lbl">Clearly yes</span><div class="pill p3">Category 3<small>Diagnosable</small></div></div>
+            <div class="leg"><span class="lbl">In between</span><div class="pill p2">Category 2<small>Borderline</small></div></div>
+            <div class="leg"><span class="lbl">Clearly no</span><div class="pill p1">Category 1<small>Not diagnosable</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section>
+    <div class="sec-head"><span class="k">How Labels Feed The Models</span></div>
+    <h2>Why we grade instead of yes / no</h2>
+    <p class="sec-sub">Grading lets us move the diagnosable line later without re-labeling, and lets us find our noisy boundary.</p>
+    <div class="pipe">
+      <div class="panel">
+        <span class="num" style="font-family:'Sometype Mono',monospace;font-size:12px;color:var(--brand)">STAGE 01</span>
+        <h3>Classifier — the gate</h3>
+        <p style="margin:0;color:var(--muted);font-size:15px">Decides only “is this worth segmenting.”</p>
+        <div class="chips">
+          <span class="chip off">CAT 0 · reject</span>
+          <span class="chip on">CAT 1–3 · pass through</span>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="num" style="font-family:'Sometype Mono',monospace;font-size:12px;color:var(--brand)">STAGE 02</span>
+        <h3>Diagnosability — from segmentation</h3>
+        <p style="margin:0;color:var(--muted);font-size:15px">Thresholds the mask to a final call.</p>
+        <div class="chips">
+          <span class="chip on">CAT 3 · pass</span>
+          <span class="chip tune">CAT 2 · tunable line</span>
+          <span class="chip off">CAT 1 · fail</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE SET -->
+  <section>
+    <div class="sec-head"><span class="k">First Step · The Reference Set</span></div>
+    <h2>Build the ground truth with a clinician</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><p>Collect real examples across <b>all four</b> categories — especially <b>1 and 2</b>, the boundary cases that decide real performance.</p></div>
+      <div class="step"><span class="n">2</span><p>Don’t use only clean clinician images. We deploy to <b>parents at home</b>, so deliberately include messy, home-style captures now — off-axis, shaky, poorly lit, partial inserts.</p></div>
+      <div class="step"><span class="n">3</span><p>Capture <b>ear side (L / R)</b> as metadata on every image. It’s nearly free and useful to the disease model later.</p></div>
+      <div class="step"><span class="n">4</span><p>The clinician labels this set — it becomes the <b>gold standard</b> we check all future labeling against. Log every <b>disagreement</b>; those define the real boundary.</p></div>
+    </div>
+
+    <div class="rule-note" style="margin-top:22px;background:#7a3a12">
+      <b>Only judge usability here — never pathology.</b> A textbook-perfect image of a badly perforated eardrum is still <b>Category 3</b>. It’s easy to drift into diagnosing while sorting; keep the two apart.
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span><span class="dot">●</span> Hearo Dataset Protocol — Image Labeling Guide</span>
+      <span>v0.1 · freeze a version before each labeling round</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
